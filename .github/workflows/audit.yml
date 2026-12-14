@@ -26,6 +26,11 @@ jobs:
   deny:
     name: cargo-deny
     runs-on: ubuntu-latest
+    # Neue RustSec-Advisories treffen unveraenderten Code und wuerden jede
+    # Woche eine rote Meldung erzeugen. Im Zeitplan-Lauf bleibt "advisories"
+    # daher sichtbar (Annotation im Lauf), blockiert aber nicht; Dependabot
+    # liefert die Updates. Auf PRs gilt weiter das harte Gate.
+    continue-on-error: ${{ matrix.checks == 'advisories' && github.event_name == 'schedule' }}
     strategy:
       fail-fast: false
       matrix:
